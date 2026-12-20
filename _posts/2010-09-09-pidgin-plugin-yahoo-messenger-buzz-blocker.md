@@ -1,5 +1,5 @@
 ---
-title: '[Pidgin Plugin] Yahoo Messenger &#8211; Buzz blocker'
+title: '[Pidgin Plugin] Yahoo Messenger – Buzz blocker'
 author: zepvn
 layout: post
 categories:
@@ -18,15 +18,15 @@ Just a small piece of code to block annoying BUZZ messages from your \*Yahoo\* b
 
 <pre>use Purple;
 
-%PLUGIN_INFO = (perl_api_version =&gt; 2,
-	        name             =&gt; "Buzz blocker",
-	        version          =&gt; "1.0",
-	        summary          =&gt; "Block all BUZZ messages",
-	        description      =&gt; "Block all BUZZ messages",
-	        author           =&gt; "Huy Phan ",
-	        url              =&gt; "",
-	        load             =&gt; "plugin_load",
-	        unload           =&gt; "plugin_unload");
+%PLUGIN_INFO = (perl_api_version => 2,
+	        name             => "Buzz blocker",
+	        version          => "1.0",
+	        summary          => "Block all BUZZ messages",
+	        description      => "Block all BUZZ messages",
+	        author           => "Huy Phan ",
+	        url              => "",
+	        load             => "plugin_load",
+	        unload           => "plugin_unload");
 
 sub conv_received_msg {
     my ($account, $sender, $message, $conv, $flags, $data) = @_;
@@ -55,4 +55,4 @@ sub plugin_unload {
     Purple::Debug::info("plugin_unload()", "unloading Buzz Blocker");
 }</pre>
 
-Save the code above to a file with extension **.pl** under **~/.purple/plugins/** and restart your pidgin.
+Save the code above to a file with the extension **.pl** under **~/.purple/plugins/** and restart Pidgin.

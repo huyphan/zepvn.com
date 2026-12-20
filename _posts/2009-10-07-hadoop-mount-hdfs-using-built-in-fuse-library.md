@@ -9,12 +9,12 @@ tags:
   - fuse
   - Hadoop
   - hdfs
-excerpt: There are many ways to mount HDFS as standard file system including WebDav and DavFS. This post describes how you mount HDFS via Fuse-DFS with Hadoop 0.18.3.
+excerpt: There are many ways to mount HDFS as a standard file system, including WebDav and DavFS. This post describes how you mount HDFS via Fuse-DFS with Hadoop 0.18.3.
 ---
-There are many ways to mount HDFS as standard file system, the guide and reviews can be found at [MountableHDFS wiki page][1].  
-I started with [WEBDAV and DAVFS ][2] and it was working quite well until my data exploded to 1Gb, the performance was getting slow and it took me more than 5 minutes for a \`ls\` command from root directory.  
-Fuse-dfs is my second try and it seems to be the best choice since it&#8217;s provided along with Hadoop package.  
-Compiling Fuse-dfs is impossible on Hadoop 0.18.3 because of the conflict between libhdfs and fuse library, so I tried with the latest stable version of Hadoop (0.20.1). If the guide from MountableHDFS Wiki page doesn&#8217;t work with you (which happens in most cases), these steps should be helpful:
+There are many ways to mount HDFS as a standard file system. Guides and reviews can be found at [MountableHDFS wiki page][1].  
+I started with [WEBDAV and DAVFS ][2] and it was working quite well until my data exploded to 1 GB. The performance became slow, and it took me more than 5 minutes for an \`ls\` command from root directory.  
+Fuse-dfs is my second try and it seems to be the best choice since it’s provided along with the Hadoop package.  
+Compiling Fuse-dfs is impossible on Hadoop 0.18.3 because of the conflict between libhdfs and fuse library, so I tried with the latest stable version of Hadoop (0.20.1). If the guide from MountableHDFS Wiki page doesn’t work for you (which happens in most cases), these steps should be helpful:
 
 1. Download and extract Hadoop 0.20.1:
 
@@ -26,9 +26,9 @@ Compiling Fuse-dfs is impossible on Hadoop 0.18.3 because of the conflict betwee
 > $ wget http://www.apache.org/dist/ant/binaries/apache-ant-1.7.1-bin.tar.gz  
 > $ tar xvzf apache-ant-1.7.1-bin.tar.gz
 
-Don&#8217;t forget to add the bin directory of Apache Ant that you&#8217;ve just downloaded to your PATH variable.
+Don’t forget to add the bin directory of Apache Ant that you’ve just downloaded to your PATH variable.
 
-3. Set your JAVA_HOME variable if you hadn&#8217;t :
+3. Set your JAVA_HOME variable if you haven’t:
 
 > $ set JAVA\_HOME = /usr/java/jdk1.6.0\_16
 
@@ -39,7 +39,7 @@ Don&#8217;t forget to add the bin directory of Apache Ant that you&#8217;ve just
 > [hadoop@localhost hadoop-0.20.1] $ cp -r /tmp/hadoop-0.20.1/build/c++/Linux-i386-32/lib/* build/libhdfs/  
 > [hadoop@localhost hadoop-0.20.1] $ ant compile-contrib -Dislibhdfs=1 -Dfusedfs=1 -Dlibhdfs-fuse=1
 
-Now you had successful compiled fuse-dfs, to mount HDFS using this library and understand current known issues, please refer to Mountable Wiki page.
+Now you have successfully compiled fuse-dfs. To mount HDFS using this library and to learn about the current known issues, please refer to the MountableHDFS wiki page.
 
  [1]: http://wiki.apache.org/hadoop/MountableHDFS
  [2]: http://www.hadoop.iponweb.net/

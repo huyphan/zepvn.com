@@ -12,35 +12,35 @@ tags:
   - python
   - ruby
 comments: true
-excerpt:  Polyglot is a way of programming such that the same source code can run on more than one compilers simultaneously. Sometimes people make it more difficult by requiring the code to behave exactly the same on each programming language.
+excerpt:  Polyglot is a way of programming such that the same source code can run on more than one compiler simultaneously. Sometimes people make it more difficult by requiring the code to behave exactly the same in each programming language.
 ---
-Polyglot is a way of programming such that the same source code can run on more than one compilers simultaneously. Sometimes people make it more difficult by requiring the code to behave exactly the same on each programming language.
+Polyglot is a way of programming such that the same source code can run on more than one compiler simultaneously. Sometimes people make it more difficult by requiring the code to behave exactly the same in each programming language.
 
-[HITCON CTF 2014][1] last weekend has a similar challenge where we needed to write a Python2/Python3/Ruby/C/Haskell polyglot code that does the same thing as bash command `cat flag`.
+[HITCON CTF 2014][1] had a similar challenge last weekend, where we needed to write a Python2/Python3/Ruby/C/Haskell polyglot code that does the same thing as the Bash command `cat flag`.
 
 <!--more-->
 
-I couldn&#8217;t solve the problem during the competition and later on was quite amazed of how simple the solutions were. Below is the solution from the player t0mcr00se:
+I couldn’t solve the problem during the competition and later was quite amazed at how simple the solutions were. Below is the solution from the player t0mcr00se:
 
 <div class="code-embed-wrapper">
   <pre class="language-python code-embed-pre line-numbers" ><code class="language-python code-embed-code">b = 3;
-a = 2 // 3 &#8211;b; c = &#8220;&#8221;&#8221;/.inspect.length; &lt;&lt;eos
+a = 2 // 3 -b; c = """/.inspect.length; &lt;&lt;eos
 * 2 /* 5
 where (//) x y = x + y
 (/*) x y = x + y
 {-
-&#8211; */;
-main() { system(&#8220;cat flag&#8221;); }
+- */;
+main() { system("cat flag"); }
 /*
-&#8220;&#8221;&#8221;
-import os; os.system(&#8220;cat flag&#8221;)
-&#8220;&#8221;&#8221;
+"""
+import os; os.system("cat flag")
+"""
 eos
-system(&#8220;cat flag&#8221;)
+system("cat flag")
 __END__
 # -}
-main = do { a &lt;- readFile &#8220;flag&#8221;; putStr a }
-&#8211; */ // &#8220;&#8221;&#8221;
+main = do { a &lt;- readFile "flag"; putStr a }
+- */ // """
 </code></pre>
   
   <div class="code-embed-infos">
@@ -53,46 +53,44 @@ Another one from [Ricky Zhou][2] :
 <div class="code-embed-wrapper">
   <pre class="language-python code-embed-pre line-numbers" ><code class="language-python code-embed-code">hash
 # pragma = (/*) ; 1 /* a =a; a ## b = b
-main = 1 ## readFile(&#8220;flag&#8221;) &gt;&gt;= putStr {&#8211;
-#*/&lt;/code&gt;
+main = 1 ## readFile("flag") >>= putStr {-
+#*/
 #if 0
-x = &#8216;puts `cat flag`&#8217; and &#8216;__import__(&#8220;os&#8221;).system(&#8220;cat flag&#8221;)&#8217;
+x = 'puts `cat flag`' and '__import__("os").system("cat flag")'
 eval(x)
 #endif
 #ifdef __GNUC__
-#define True = 1; int main() { system(&#8220;cat flag\n&#8221;); }
+#define True = 1; int main() { system("cat flag\n"); }
 True
 #endif
-#define Y -}&lt;/p&gt;
-&lt;p&gt;</code></pre>
+#define Y -}</code></pre>
   
   <div class="code-embed-infos">
     <span class="code-embed-name"></span>
   </div>
 </div>
 
-It&#8217;s fairly easy to modify t0mcr00se&#8217;s code to a &#8220;Hello World&#8221; polyglot just for fun:
+It’s fairly easy to modify t0mcr00se’s code to a “Hello World” polyglot just for fun:
 
 <div class="code-embed-wrapper">
   <pre class="language-python code-embed-pre line-numbers" ><code class="language-python code-embed-code">b = 3;
-a = 2 // 3 &#8211;b; c = &#8220;&#8221;&#8221;/.inspect.length; &lt;&lt;eos
+a = 2 // 3 -b; c = """/.inspect.length; &lt;&lt;eos
 * 2 /* 5
 where (//) x y = x + y
 (/*) x y = x + y
 {-
-&#8211; */;
-main() { printf(&#8220;Hello World!\n&#8221;); }
+- */;
+main() { printf("Hello World!\n"); }
 /*
-&#8220;&#8221;&#8221;
-print &#8216;Hello World!&#8217;
-&#8220;&#8221;&#8221;
+"""
+print 'Hello World!'
+"""
 eos
-print &#8220;Hello World!\n&#8221;
+print "Hello World!\n"
 __END__
 # -}
-main = do {  putStr &#8220;Hello World!\n&#8221; }
-&#8211; */ // &#8220;&#8221;&#8221;&lt;/p&gt;
-&lt;p&gt;</code></pre>
+main = do {  putStr "Hello World!\n" }
+- */ // """</code></pre>
   
   <div class="code-embed-infos">
     <span class="code-embed-name"></span>

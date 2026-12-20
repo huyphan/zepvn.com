@@ -6,9 +6,9 @@ categories:
   - linux
 tags:
   - git
-excerpt: This post is a note for myself when dealing with git. It shows you the way to go back and change your previous commit without losing any of the new work you’ve done since you commited.
+excerpt: This post is a note for myself when dealing with git. It shows you the way to go back and change your previous commit without losing any of the new work you’ve done since you committed.
 ---
-This post is a note for myself when dealing with git. It shows you the way to go back and change your previous commit without losing any of the new work you’ve done since you commited. Source of this post can be found at this [link][1]
+This post is a note for myself when dealing with git. It shows you the way to go back and change your previous commit without losing any of the new work you’ve done since you committed. The source of this post can be found at this [link][1].
 
   1. Save and stash your work so far.
   2. Look at ***`git log`*** and copy the first 5 or so characters from the ID of the commit you want to edit onto your clipboard.
